@@ -1,12 +1,20 @@
 
 import React, { useRef } from 'react'
-import { Sparkles, useTexture, useGLTF } from '@react-three/drei'
+import {shaderMaterial, Sparkles, useTexture, useGLTF } from '@react-three/drei'
 // import { ShaderMaterial } from 'three'
 import portalVertexShader from './shaders/portal/vertex.glsl'
 import portalFragmentShader from './shaders/portal/fragment.glsl'
-import { useFrame } from '@react-three/fiber'
+import { extend, useFrame } from '@react-three/fiber'
 // console.log(portalFragmentShader);
 import * as THREE from 'three'
+
+const PortalMaterial = shaderMaterial({
+    uTime: 0,
+    uColorStart: new THREE.Color('#ffffff'),
+    uColorEnd: new THREE.Color('#000000'),
+}, portalVertexShader, portalFragmentShader)
+
+extend({ PortalMaterial: PortalMaterial })
 
 export function Model(props) {
 
@@ -39,7 +47,7 @@ export function Model(props) {
                 position={nodes.portalLight.position}
                 rotation={nodes.portalLight.rotation}
             >
-                <shaderMaterial
+                {/* <shaderMaterial 
                     ref={portalLightMaterial}
                     vertexShader={portalVertexShader}
                     fragmentShader={portalFragmentShader}
@@ -48,7 +56,8 @@ export function Model(props) {
                         uColorStart: { value: new THREE.Color('#ffffff') },
                         uColorEnd: { value: new THREE.Color('#000000') },
                     } }
-                ></shaderMaterial>
+                ></shaderMaterial> */}
+                <portalMaterial ref={portalLightMaterial}></portalMaterial>
             </mesh>
             <mesh
                 // castShadow
